@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels - VOYAGEUR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="index.html">✦ VOYAGEUR</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="transport.html">Transport</a></li>
+        <li><a href="hotels.html">Hotels</a></li>
+        <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html">Packages</a>
+      <a href="transport.html">Transport</a>
+      <a href="hotels.html">Hotels</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>></span> <span>Hotels</span>
+      </div>
+      <h1>Find Your Perfect Stay</h1>
+      <p class="hero-sub">Luxury accommodations for every traveler</p>
+    </div>
+  </section>
+
+  <section class="hotels-page">
+    <div class="container">
+      <div class="hotels-grid">
+        <div class="hotel-card" style="background: linear-gradient(135deg, rgba(139,69,19,0.85), rgba(160,82,45,0.85)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80') center/cover;">
+          <div class="hotel-content">
+            <span class="hotel-icon">🏨</span>
+            <h3 class="hotel-title">Luxury Hotels</h3>
+            <p class="hotel-tagline">5-Star Premium Experience</p>
+            <div class="hotel-features">
+              <p>→ Concierge Service</p>
+              <p>→ Spa & Wellness</p>
+              <p>→ Fine Dining</p>
+            </div>
+            <div class="hotel-partners">
+              <span class="partner-pill">Marriott</span>
+              <span class="partner-pill">Hilton</span>
+              <span class="partner-pill">Ritz Carlton</span>
+              <span class="partner-pill">Four Seasons</span>
+            </div>
+            <a class="btn-outline-white" href="luxury-hotels.html">Book Now</a>
+          </div>
+        </div>
+        <div class="hotel-card" style="background: linear-gradient(135deg, rgba(25,118,210,0.85), rgba(33,150,243,0.85)), url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80') center/cover;">
+          <div class="hotel-content">
+            <span class="hotel-icon">🏢</span>
+            <h3 class="hotel-title">Business Hotels</h3>
+            <p class="hotel-tagline">Perfect for Corporate Travel</p>
+            <div class="hotel-features">
+              <p>→ Meeting Rooms</p>
+              <p>→ High-Speed WiFi</p>
+              <p>→ Business Center</p>
+            </div>
+            <div class="hotel-partners">
+              <span class="partner-pill">Holiday Inn</span>
+              <span class="partner-pill">Courtyard</span>
+              <span class="partner-pill">Hampton Inn</span>
+            </div>
+            <a class="btn-outline-white" href="business-hotels.html">Book Now</a>
+          </div>
+        </div>
+        <div class="hotel-card" style="background: linear-gradient(135deg, rgba(76,175,80,0.85), rgba(102,187,106,0.85)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=80') center/cover;">
+          <div class="hotel-content">
+            <span class="hotel-icon">🏖️</span>
+            <h3 class="hotel-title">Beach Resorts</h3>
+            <p class="hotel-tagline">Oceanfront Paradise</p>
+            <div class="hotel-features">
+              <p>→ Private Beach</p>
+              <p>→ Water Sports</p>
+              <p>→ All-Inclusive</p>
+            </div>
+            <div class="hotel-partners">
+              <span class="partner-pill">Sandals</span>
+              <span class="partner-pill">Club Med</span>
+              <span class="partner-pill">Atlantis</span>
+            </div>
+            <a class="btn-outline-white" href="beach-resorts.html">Book Now</a>
+          </div>
+        </div>
+        <div class="hotel-card" style="background: linear-gradient(135deg, rgba(255,152,0,0.85), rgba(255,193,7,0.85)), url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1200&q=80') center/cover;">
+          <div class="hotel-content">
+            <span class="hotel-icon">🏠</span>
+            <h3 class="hotel-title">Budget Hotels</h3>
+            <p class="hotel-tagline">Comfortable & Affordable</p>
+            <div class="hotel-features">
+              <p>→ Clean Rooms</p>
+              <p>→ Free Breakfast</p>
+              <p>→ 24/7 Reception</p>
+            </div>
+            <div class="hotel-partners">
+              <span class="partner-pill">Ibis</span>
+              <span class="partner-pill">Travelodge</span>
+              <span class="partner-pill">Red Roof Inn</span>
+            </div>
+            <a class="btn-outline-white" href="budget-hotels.html">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Compare Hotel Types</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Hotel Type</th>
+              <th>Price Range</th>
+              <th>Amenities</th>
+              <th>Service Level</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🏨 Luxury</td>
+              <td>Most Costly</td>
+              <td>Premium</td>
+              <td>Exceptional</td>
+              <td>Special occasions</td>
+            </tr>
+            <tr>
+              <td>🏢 Business</td>
+              <td>Costly</td>
+              <td>Professional</td>
+              <td>Efficient</td>
+              <td>Corporate travel</td>
+            </tr>
+            <tr>
+              <td>🏖️ Resort</td>
+              <td>Costly</td>
+              <td>Recreation</td>
+              <td>Full-service</td>
+              <td>Vacation</td>
+            </tr>
+            <tr>
+              <td>🏠 Budget</td>
+              <td>Budget-Friendly</td>
+              <td>Basic</td>
+              <td>Standard</td>
+              <td>Budget travelers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-quote">
+      <p>"The world is a book, and those who do not travel read only one page."</p>
+    </div>
+    <div class="footer-content">
+      <div class="footer-column">
+        <div class="footer-logo">✦ VOYAGEUR</div>
+        <p class="footer-desc">Crafting extraordinary journeys and unforgettable experiences across the globe.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="transport.html">Transport</a></li>
+          <li><a href="hotels.html">Hotels</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="destinations.html">Bali</a></li>
+          <li><a href="destinations.html">Santorini</a></li>
+          <li><a href="destinations.html">Maldives</a></li>
+          <li><a href="destinations.html">Paris</a></li>
+          <li><a href="destinations.html">Tokyo</a></li>
+          <li><a href="destinations.html">Safari</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-links">
+          <li>42 Explorer Street, Coimbatore, Tamil Nadu 641001</li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@voyageur.travel">hello@voyageur.travel</a></li>
+          <li>Mon – Sat: 9AM – 6PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 VOYAGEUR. All rights reserved.</p>
+      <p>Explore. Dream. Discover.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

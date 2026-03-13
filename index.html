@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOYAGER - Luxury Travel Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+  <style>
+    .featured-hotels {
+        padding: 80px 0;
+        background-color: #f9f9f9;
+    }
+    .featured-hotels .section-header p {
+        max-width: 600px;
+        margin: 16px auto 0;
+        color: #666;
+    }
+    .hotels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        margin-top: 48px;
+    }
+    .hotel-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .hotel-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .hotel-image {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+    }
+    .hotel-content {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-grow: 1;
+    }
+    .hotel-name {
+        font-size: 24px;
+        margin: 0 0 4px;
+    }
+    .hotel-location {
+        font-size: 14px;
+        color: #666;
+    }
+    .hotel-price {
+        text-align: right;
+    }
+    .hotel-price .price {
+        font-size: 24px;
+        font-weight: 700;
+    }
+    .hotel-price .per-night {
+        font-size: 13px;
+        color: #666;
+        display: block;
+    }
+    .hotel-footer {
+        padding: 0 20px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #eee;
+        margin-top: auto;
+        padding-top: 16px;
+    }
+    .hotel-rating {
+        font-size: 16px;
+        color: #f39c12;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="index.html">✦ VOYAGER</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="transport.html">Transport</a></li>
+        <li><a href="hotels.html">Hotels</a></li>
+        <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html">Packages</a>
+      <a href="transport.html">Transport</a>
+      <a href="hotels.html">Hotels</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <span class="section-label">✦ Luxury Travel Experiences</span>
+      <h1>Discover the World<br><span class="gold-text">Your Way.</span></h1>
+      <p class="hero-sub">Handcrafted journeys to 120+ countries. Unforgettable experiences, flawlessly planned.</p>
+      <div class="hero-badges">
+        <span class="badge">⭐ 4.9 Rated Agency</span>
+        <span class="badge">🏆 Award Winning 2024</span>
+        <span class="badge">✈️ 500+ Destinations</span>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <section class="marquee-section">
+    <div class="marquee-track">
+      <span>✦ BALI ✦ SANTORINI ✦ MALDIVES ✦ PARIS ✦ KYOTO ✦ SAFARI ✦ NEW YORK ✦ DUBAI ✦ SYDNEY ✦ ROME ✦ BALI ✦ SANTORINI ✦ MALDIVES ✦ PARIS ✦ KYOTO ✦ SAFARI ✦</span>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stat-item">
+      <div>
+        <span class="stat-number" data-target="120">0</span>
+        <span class="stat-plus">+</span>
+      </div>
+      <p class="stat-label">Countries</p>
+    </div>
+    <div class="stat-item">
+      <div>
+        <span class="stat-number" data-target="500">0</span>
+        <span class="stat-plus">+</span>
+      </div>
+      <p class="stat-label">Packages</p>
+    </div>
+    <div class="stat-item">
+      <div>
+        <span class="stat-number" data-target="50">0</span>
+        <span class="stat-plus">K+</span>
+      </div>
+      <p class="stat-label">Travelers</p>
+    </div>
+    <div class="stat-item">
+      <div>
+        <span class="stat-number" data-target="15">0</span>
+        <span class="stat-plus">+</span>
+      </div>
+      <p class="stat-label">Years</p>
+    </div>
+  </section>
+
+  <section class="featured-destinations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">✦ TOP PICKS</span>
+        <h2>Popular Destinations</h2>
+      </div>
+      <div class="destinations-grid">
+        <div class="dest-card" style="grid-row: 1/3; grid-column: 1/2;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(26,58,26,0.7), rgba(74,124,63,0.7)), url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">INDONESIA</span>
+            <h3 class="card-name">Bali</h3>
+            <button class="card-explore btn-outline-white" onclick="window.open('https://youtu.be/BFS9n4B_2xA?si=53sLwPo0KWrDgV1q', '_blank')">Explore Place</button>
+            <p class="card-price">From $899</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+        <div class="dest-card" style="grid-row: 1/2; grid-column: 2/3;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(13,59,110,0.7), rgba(91,155,213,0.7)), url('https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">GREECE</span>
+            <h3 class="card-name">Santorini</h3>
+            <button class="card-explore btn-outline-white" onclick="window.open('https://youtu.be/BFS9n4B_2xA?si=53sLwPo0KWrDgV1q', '_blank')">Explore Place</button>
+            <p class="card-price">From $1,499</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+        <div class="dest-card" style="grid-row: 1/2; grid-column: 3/4;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(74,14,46,0.7), rgba(194,24,91,0.7)), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">JAPAN</span>
+            <h3 class="card-name">Kyoto</h3>
+            <button class="card-explore btn-outline-white" onclick="window.open('https://youtu.be/1xfd83fBprg?si=oEyYiB7rA2JZeS0r', '_blank')">Explore Place</button>
+            <p class="card-price">From $1,099</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+        <div class="dest-card" style="grid-row: 2/3; grid-column: 2/3;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(0,61,71,0.7), rgba(0,131,143,0.7)), url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">MALDIVES</span>
+            <h3 class="card-name">Maldives</h3>
+            <button class="card-explore btn-outline-white" onclick="window.open('https://youtu.be/W4YfDg-dKzk?si=WJkCFbTYaEqMyZIT', '_blank')">Explore Place</button>
+            <p class="card-price">From $2,199</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+        <div class="dest-card" style="grid-row: 2/3; grid-column: 3/4;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(28,40,51,0.7), rgba(74,85,104,0.7)), url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">FRANCE</span>
+            <h3 class="card-name">Paris</h3>
+            <p class="card-price">From $1,199</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+        <div class="dest-card" style="grid-row: 3/4; grid-column: 1/4;">
+          <div class="card-bg" style="background: linear-gradient(135deg, rgba(122,41,0,0.7), rgba(230,74,25,0.7)), url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=80') center/cover;"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-country">AFRICA</span>
+            <h3 class="card-name">Safari Adventure</h3>
+            <p class="card-price">From $1,899</p>
+            <div class="card-stars">★★★★★</div>
+          </div>
+          <a class="card-explore btn-outline-white" href="destinations.html">Explore</a>
+        </div>
+      </div>
+      <div class="section-footer">
+        <a href="destinations.html" class="view-all">View All Destinations →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-hotels">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">✦ TOP-RATED STAYS</span>
+            <h2>Featured Hotels</h2>
+            <p>Handpicked hotels for an unforgettable stay, with prices for dates around December 2024.</p>
+        </div>
+        <div class="hotels-grid">
+            <div class="hotel-card" onclick="window.location.href='hotels.html'" style="cursor: pointer;">
+                <div class="hotel-image" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80');"></div>
+                <div class="hotel-content">
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">The Grand Resort</h3>
+                        <p class="hotel-location">Bali, Indonesia</p>
+                    </div>
+                    <div class="hotel-price">
+                        <span class="price">$150</span>
+                        <span class="per-night">/ night</span>
+                    </div>
+                </div>
+                <div class="hotel-footer">
+                    <div class="hotel-rating">★★★★★</div>
+                    <a href="booking.html" class="btn-primary" onclick="event.stopPropagation();">Book Now</a>
+                </div>
+            </div>
+            <div class="hotel-card" onclick="window.location.href='hotels.html'" style="cursor: pointer;">
+                <div class="hotel-image" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80');"></div>
+                <div class="hotel-content">
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Ocean View Villa</h3>
+                        <p class="hotel-location">Santorini, Greece</p>
+                    </div>
+                    <div class="hotel-price">
+                        <span class="price">$250</span>
+                        <span class="per-night">/ night</span>
+                    </div>
+                </div>
+                <div class="hotel-footer">
+                    <div class="hotel-rating">★★★★★</div>
+                    <a href="booking.html" class="btn-primary" onclick="event.stopPropagation();">Book Now</a>
+                </div>
+            </div>
+            <div class="hotel-card" onclick="window.location.href='hotels.html'" style="cursor: pointer;">
+                <div class="hotel-image" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbb5eb?w=800&q=80');"></div>
+                <div class="hotel-content">
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Metropolis Hotel</h3>
+                        <p class="hotel-location">Tokyo, Japan</p>
+                    </div>
+                    <div class="hotel-price">
+                        <span class="price">$180</span>
+                        <span class="per-night">/ night</span>
+                    </div>
+                </div>
+                <div class="hotel-footer">
+                    <div class="hotel-rating">★★★★☆</div>
+                    <a href="booking.html" class="btn-primary" onclick="event.stopPropagation();">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="why-choose-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">✦ WHY CHOOSE US</span>
+        <h2>Travel with Confidence</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🛡️</span>
+          <h3 class="feature-title">Safe & Secure</h3>
+          <p class="feature-desc">Your safety is our priority. All bookings are protected with comprehensive insurance coverage.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h3 class="feature-title">Best Price</h3>
+          <p class="feature-desc">We guarantee the best rates with our price match promise and exclusive partner deals.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3 class="feature-title">Expert Guides</h3>
+          <p class="feature-desc">Travel with certified local guides who bring destinations to life with insider knowledge.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📞</span>
+          <h3 class="feature-title">24/7 Support</h3>
+          <p class="feature-desc">Round-the-clock assistance wherever you are. We're always here when you need us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">✦ TESTIMONIALS</span>
+        <h2>What Our Travelers Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="quote-mark">“</span>
+          <p class="quote-text">An absolutely magical experience from start to finish. Every detail was perfectly planned, and we felt taken care of throughout our entire journey.</p>
+          <div class="quote-divider"></div>
+          <div class="testimonial-footer">
+            <div class="avatar">SM</div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">Sarah M.</p>
+              <p class="testimonial-dest">Traveled to Bali</p>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="quote-mark">“</span>
+          <p class="quote-text">Voyager turned our dream honeymoon into a reality. The accommodations were stunning and the experiences unforgettable. Highly recommend!</p>
+          <div class="quote-divider"></div>
+          <div class="testimonial-footer">
+            <div class="avatar">JP</div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">James & Priya</p>
+              <p class="testimonial-dest">Traveled to Santorini</p>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="quote-mark">“</span>
+          <p class="quote-text">The attention to detail was extraordinary. Our guide was knowledgeable and passionate, making every moment special and memorable.</p>
+          <div class="quote-divider"></div>
+          <div class="testimonial-footer">
+            <div class="avatar">RK</div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">Rahul K.</p>
+              <p class="testimonial-dest">Traveled to Japan</p>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Your Next Adventure Awaits</h2>
+      <p class="cta-subtext">Let us craft your perfect journey. Explore our curated packages or get in touch for a custom experience.</p>
+      <div class="cta-buttons">
+        <a href="packages.html" class="btn-outline-dark">Explore Packages</a>
+        <a href="booking.html" class="btn-outline-dark">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-quote">
+      <p>"The world is a book, and those who do not travel read only one page."</p>
+    </div>
+    <div class="footer-content">
+      <div class="footer-column">
+        <div class="footer-logo">✦ VOYAGER</div>
+        <p class="footer-desc">Crafting extraordinary journeys and unforgettable experiences across the globe.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="transport.html">Transport</a></li>
+          <li><a href="hotels.html">Hotels</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Top Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="destinations.html">Bali</a></li>
+          <li><a href="destinations.html">Santorini</a></li>
+          <li><a href="destinations.html">Maldives</a></li>
+          <li><a href="destinations.html">Paris</a></li>
+          <li><a href="destinations.html">Tokyo</a></li>
+          <li><a href="destinations.html">Safari</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-links">
+          <li>42 Explorer Street, Coimbatore, Tamil Nadu 641001</li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@voyager.travel">hello@voyager.travel</a></li>
+          <li>Mon – Sat: 9AM – 6PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 VOYAGER. All rights reserved.</p>
+      <p>Explore. Dream. Discover.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
